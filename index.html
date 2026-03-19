@@ -807,6 +807,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
         <a href="mailto:argaikwad24@gmail.com" class="btn btn-primary">Let's Talk</a>
@@ -949,6 +950,21 @@
             </div>
 
             <div class="card" data-aos="zoom-in-up" data-aos-delay="400">
+                <img src="AptiVerse.png" alt="Aptiverse Project Window" class="card-img">
+                <div class="card-body">
+                    <span class="card-date">March 2026</span>
+                    <h3>Aptiverse</h3>
+                    <p>Gamified Aptitude Preparation Platform</p>
+                    <ul>
+                        <li>Created for the preparation of gamified aptitude taken by many companies.</li>
+                        <li>Includes 6+ games, practice tests, and many more features.</li>
+                        <li>Designed to enhance cognitive skills and test readiness.</li>
+                    </ul>
+                    <a href="https://AptiVerse.in" target="_blank" class="link-text">Visit Live Site &rarr;</a>
+                </div>
+            </div>
+
+            <div class="card" data-aos="zoom-in-up" data-aos-delay="500">
                 <img src="Ghatadwadi.png" alt="Ghatadwadi Grampanchayat Project Window" class="card-img">
                 <div class="card-body">
                     <span class="card-date">In Progress</span>
@@ -1073,6 +1089,55 @@
         </div>
     </section>
 
+    <!-- Contact Section -->
+    <section class="section-padding" id="contact" style="background: var(--bg-off-white);">
+        <div style="text-align: center; margin-bottom: 50px;" data-aos="fade-up">
+            <span class="section-subtitle">GET IN TOUCH</span>
+            <h2 class="section-title">Contact Me</h2>
+            <p style="max-width: 600px; margin: 0 auto;">Have a project in mind or just want to say hi? <br>Feel free to
+                message me and I'll get back to you soon!</p>
+        </div>
+
+        <div style="max-width: 700px; margin: 0 auto;" data-aos="fade-up">
+            <form action="https://api.web3forms.com/submit" method="POST" id="contactForm"
+                style="background: white; padding: 40px; border-radius: 20px; box-shadow: var(--shadow-md); border: 1px solid #eee;">
+                <input type="hidden" name="access_key" value="a2f6e894-1b79-49ec-9ab4-a3699058356e">
+                <input type="hidden" name="from_name" value="Portfolio Contact Form">
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Your Name</label>
+                        <input type="text" name="name" class="modal-input" placeholder="Name" required
+                            style="width:100%; box-sizing: border-box;">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Your Email</label>
+                        <input type="email" name="email" class="modal-input" placeholder="Email" required
+                            style="width:100%; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Subject</label>
+                    <input type="text" name="subject" class="modal-input" placeholder="How can I help you?" required
+                        style="width:100%; box-sizing: border-box;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 30px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Message</label>
+                    <textarea name="message" class="modal-input" placeholder="Type your message here..." required
+                        style="width:100%; box-sizing: border-box; min-height: 150px; resize: vertical; padding: 15px;"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 16px;">
+                    Send Message &nbsp; <i class="fas fa-paper-plane"></i>
+                </button>
+                <div id="form-result" style="margin-top: 20px; text-align: center; display: none;"></div>
+            </form>
+        </div>
+    </section>
+
     <footer>
         <div class="footer-content">
             <div class="footer-info">
@@ -1094,6 +1159,12 @@
                 <div class="contact-item"><i class="fas fa-phone-alt"></i> +91 7745877951</div>
                 <div class="contact-item"><i class="fas fa-envelope"></i> argaikwad24@gmail.com</div>
             </div>
+        </div>
+        <div class="visitor-counter"
+            style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 20px; font-size: 0.95rem; color: rgba(255,255,255,0.6);">
+            <i class="fas fa-eye" style="color: var(--primary-color);"></i>
+            <span>Total Visitors:</span>
+            <span id="visit-count" style="color: white; font-weight: 700;">Loading...</span>
         </div>
         <hr style="border-color: rgba(255,255,255,0.1); margin-bottom: 20px;">
         <p style="text-align: center; font-size: 0.85rem; opacity: 0.5;">&copy; 2026 Abhijeet Gaikwad. All Rights
@@ -1192,6 +1263,72 @@
             if (event.target == resumeModal) {
                 closeResumeModal();
             }
+        }
+
+        // Visitor Counter Logic
+        async function updateVisitorCounter() {
+            try {
+                // Using CounterAPI.dev (Free and easy to use)
+                const response = await fetch('https://api.counterapi.dev/v1/abhijeetg10-portfolio/visits/increment');
+                const data = await response.json();
+                if (data && data.count) {
+                    document.getElementById('visit-count').innerText = data.count.toLocaleString();
+                } else {
+                    document.getElementById('visit-count').innerText = '1';
+                }
+            } catch (error) {
+                console.error('Error updating visitor counter:', error);
+                document.getElementById('visit-count').innerText = '---';
+            }
+        }
+        updateVisitorCounter();
+
+        // Contact Form Submission Handling
+        const contactForm = document.getElementById('contactForm');
+        const formResult = document.getElementById('form-result');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const formData = new FormData(contactForm);
+                const object = Object.fromEntries(formData);
+                const json = JSON.stringify(object);
+
+                formResult.style.display = 'block';
+                formResult.innerHTML = "Sending... <i class='fas fa-spinner fa-spin'></i>";
+                formResult.style.color = "var(--text-light)";
+
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: json
+                })
+                    .then(async (response) => {
+                        let json = await response.json();
+                        if (response.status == 200) {
+                            formResult.innerHTML = "<i class='fas fa-check-circle'></i> Message sent successfully!";
+                            formResult.style.color = "#28a745";
+                            contactForm.reset();
+                        } else {
+                            console.log(response);
+                            formResult.innerHTML = json.message;
+                            formResult.style.color = "red";
+                        }
+                    })
+                    .catch(error => {
+                        console.log(error);
+                        formResult.innerHTML = "Something went wrong!";
+                        formResult.style.color = "red";
+                    })
+                    .then(function () {
+                        setTimeout(() => {
+                            formResult.style.display = 'none';
+                        }, 5000);
+                    });
+            });
         }
     </script>
 
